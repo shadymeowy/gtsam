@@ -187,6 +187,8 @@ virtual class LinearContainerFactor : gtsam::NonlinearFactor {
   gtsam::JacobianFactor* toJacobian() const;
   gtsam::HessianFactor* toHessian() const;
 
+  gtsam::Values linearizationPoint() const;
+
   static gtsam::NonlinearFactorGraph ConvertLinearGraph(
       const gtsam::GaussianFactorGraph& linear_graph,
       const gtsam::Values& linearizationPoint);
@@ -766,5 +768,12 @@ virtual class ExtendedKalmanFilter {
   
   gtsam::JacobianFactor::shared_ptr Density() const;
 };
+
+#include <gtsam/nonlinear/CustomMarginalization.h>
+gtsam::LinearContainerFactor
+marginalizeOut(const gtsam::NonlinearFactorGraph& graph, const gtsam::Values& values,
+               const gtsam::FastVector<gtsam::Key>& keysToMarginalize);
+gtsam::Matrix BA2GTSAM(const gtsam::Matrix& H,const gtsam::Vector& v, const gtsam::Pose3& Tbc);
+gtsam::Vector GTSAM2BA(const gtsam::Vector& x, const gtsam::Pose3& Tbc);
 
 }  // namespace gtsam
