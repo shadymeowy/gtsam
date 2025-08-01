@@ -1,4 +1,7 @@
 set (excluded_examples "")
+list (APPEND excluded_examples
+    "GncPoseAveragingExample.cpp"
+    )
 
 # Add examples to exclude if GTSAM_USE_BOOST_FEATURES is not set
 if (NOT GTSAM_USE_BOOST_FEATURES) 
