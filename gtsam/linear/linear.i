@@ -393,6 +393,8 @@ virtual class HessianFactor : gtsam::GaussianFactor {
       gtsam::Vector g1, gtsam::Matrix G22, gtsam::Matrix G23, gtsam::Vector g2, gtsam::Matrix G33, gtsam::Vector g3,
       double f);
   HessianFactor(const gtsam::GaussianFactorGraph& factors);
+  HessianFactor(const gtsam::KeyVector& keys, const gtsam::FastVector<uint64_t>& dims,
+  const gtsam::Matrix& info);
 
   //Testable
   void print(string s = "", const gtsam::KeyFormatter& keyFormatter =
