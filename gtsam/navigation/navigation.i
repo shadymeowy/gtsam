@@ -280,6 +280,17 @@ virtual class CombinedImuFactor: gtsam::NoiseModelFactor {
       const gtsam::Pose3& pose_j, gtsam::Vector vel_j,
       const gtsam::imuBias::ConstantBias& bias_i,
       const gtsam::imuBias::ConstantBias& bias_j);
+  gtsam::Vector evaluateErrorCustom(const gtsam::Pose3& pose_i, gtsam::Vector vel_i,
+    const gtsam::Pose3& pose_j, gtsam::Vector vel_j,
+    const gtsam::imuBias::ConstantBias& bias_i,
+    const gtsam::imuBias::ConstantBias& bias_j,
+    Eigen::Ref<Eigen::MatrixXd> H1, Eigen::Ref<Eigen::MatrixXd> H2,
+    Eigen::Ref<Eigen::MatrixXd> H3, Eigen::Ref<Eigen::MatrixXd> H4,
+    Eigen::Ref<Eigen::MatrixXd> H5, Eigen::Ref<Eigen::MatrixXd> H6);
+  gtsam::Vector evaluateErrorCustom(const gtsam::Pose3& pose_i, gtsam::Vector vel_i,
+      const gtsam::Pose3& pose_j, gtsam::Vector vel_j,
+      const gtsam::imuBias::ConstantBias& bias_i,
+      const gtsam::imuBias::ConstantBias& bias_j);
 
   // enable serialization functionality
   void serialize() const;
